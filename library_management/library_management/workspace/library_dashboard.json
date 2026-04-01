@@ -1,0 +1,76 @@
+{
+    "type": "Workspace",
+    "name": "Library Dashboard",
+    "label": "Library",
+    "module": "Library Management",
+    "icon": "library",
+    "content": [
+        {
+            "type": "Header",
+            "label": "Library Management System"
+        },
+        {
+            "type": "Cards",
+            "cards": [
+                {
+                    "label": "Books Tracking",
+                    "links": [
+                        {
+                            "type": "Link",
+                            "label": "All Books",
+                            "name": "Book"
+                        },
+                        {
+                            "type": "Link",
+                            "label": "Currently Issued",
+                            "name": "Book",
+                            "filters": [["status", "=", "Issued"]]
+                        },
+                        {
+                            "type": "Link",
+                            "label": "Available for Checkout",
+                            "name": "Book",
+                            "filters": [["status", "=", "Available"]]
+                        }
+                    ]
+                },
+                {
+                    "label": "Operations",
+                    "links": [
+                        {
+                            "type": "Link",
+                            "label": "Members",
+                            "name": "Library Member"
+                        },
+                        {
+                            "type": "Link",
+                            "label": "Transaction Records",
+                            "name": "Library Transaction"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "type": "Number Cards",
+            "number_cards": [
+                {
+                    "label": "Total Books",
+                    "function": "Count",
+                    "document_type": "Book"
+                },
+                {
+                    "label": "Issued Books",
+                    "function": "Count",
+                    "document_type": "Book",
+                    "filters": [["status", "=", "Issued"]]
+                },
+                {
+                    "label": "Active Members",
+                    "function": "Count",
+                    "document_type": "Library Member"
+                }
+            ]
+        }
+    ]
+}

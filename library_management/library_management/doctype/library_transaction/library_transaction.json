@@ -1,0 +1,56 @@
+{
+  "doctype": "DocType",
+  "name": "Library Transaction",
+  "module": "Library Management",
+  "autoname": "TRANS.####",
+  "fields": [
+    {
+      "fieldname": "library_member",
+      "fieldtype": "Link",
+      "label": "Member",
+      "options": "Library Member",
+      "reqd": 1
+    },
+    {
+      "fieldname": "book",
+      "fieldtype": "Link",
+      "label": "Book",
+      "options": "Book",
+      "reqd": 1
+    },
+    {
+      "fieldname": "transaction_type",
+      "fieldtype": "Select",
+      "label": "Transaction Type",
+      "options": "Issue\nReturn",
+      "reqd": 1,
+      "default": "Issue"
+    },
+    {
+      "fieldname": "transaction_date",
+      "fieldtype": "Date",
+      "label": "Transaction Date",
+      "reqd": 1,
+      "default": "Today"
+    },
+    {
+      "fieldname": "status",
+      "fieldtype": "Select",
+      "label": "Status",
+      "options": "Draft\nSubmitted",
+      "read_only": 1,
+      "default": "Draft"
+    }
+  ],
+  "is_submittable": 1,
+  "permissions": [
+    {
+      "role": "Librarian",
+      "read": 1, "write": 1, "create": 1, "submit": 1, "cancel": 1
+    },
+    {
+      "role": "Library Member",
+      "read": 1
+    }
+  ]
+}

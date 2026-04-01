@@ -1,0 +1,8 @@
+{
+  "doctype": "Report",
+  "name": "Currently Issued Books",
+  "ref_doctype": "Library Transaction",
+  "report_type": "Query Report",
+  "module": "Library Management",
+  "query": "SELECT \n    t.book AS 'Book:Link/Book:120',\n    b.title AS 'Title:Data:200',\n    t.library_member AS 'Member:Link/Library Member:150',\n    m.full_name AS 'Member Name:Data:200',\n    t.transaction_date AS 'Issued Date:Date:100'\nFROM \n    `tabLibrary Transaction` t\nJOIN \n    `tabBook` b ON t.book = b.name\nJOIN \n    `tabLibrary Member` m ON t.library_member = m.name\nWHERE \n    t.transaction_type = 'Issue'\n    AND b.status = 'Issued'\n    AND t.docstatus = 1"
+}
